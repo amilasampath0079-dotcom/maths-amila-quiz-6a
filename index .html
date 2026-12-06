@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7 ශ්‍රේණිය ගණිතය (සමමිතිය) - අමිල සම්පත් | INS SCHOOL MATALE</title>
+    <style>
+        body {
+            font-family: 'Iskoola Pota', 'Noto Sans Sinhala', sans-serif;
+            background: #0b132b;
+            color: #ffffff;
+            margin: 0;
+            padding: 15px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: #1c2541;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+        .header-card {
+            background: linear-gradient(135deg, #1d3557, #3a0ca3);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 2px solid #f0c808;
+        }
+        .header-card h1 {
+            color: #f0c808;
+            margin: 5px 0;
+            font-size: 24px;
+        }
+        .header-card h3 {
+            color: #ffffff;
+            margin: 4px 0;
+            font-size: 18px;
+        }
+        .badge {
+            display: inline-block;
+            background: #f0c808;
+            color: #0b132b;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        .attempt-banner {
+            background: #2b2d42;
+            border: 1px solid #f0c808;
+            color: #f0c808;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+        .student-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #4361ee;
+            margin-top: 6px;
+            margin-bottom: 18px;
+            font-size: 16px;
+            color: #000000;
+            font-weight: bold;
+        }
+        .question-box {
+            background: #273459;
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            border-left: 5px solid #f0c808;
+        }
+        .q-title {
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #ffffff;
+            font-size: 16px;
+        }
+        .diagram-box {
+            background: #ffffff;
+            color: #0b132b;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0 14px 0;
+            text-align: center;
+            overflow-x: auto;
+        }
+        .option-label {
+            display: block;
+            background: #1c2541;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            border: 1px solid #3a4a7a;
+            transition: 0.2s;
+        }
+        .option-label:hover {
+            border-color: #f0c808;
+            background: #232f52;
+        }
+        .btn-primary {
+            background: #f0c808;
+            color: #0b132b;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 17px;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .whatsapp-btn {
+            background: #25d366;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 12px;
+            font-size: 16px;
+        }
+        .result-box {
+            background: #132a13;
+            border: 2px solid #4caf50;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .grade-badge {
+            font-size: 32px;
+            font-weight: bold;
+            color: #f0c808;
+            background: #0b132b;
+            display: inline-block;
+            padding: 6px 24px;
+            border-radius: 10px;
+            margin: 8px 0;
+            border: 2px solid #f0c808;
+        }
+        .locked-box {
+            background: #3d0c11;
+            border: 2px solid #e63946;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 15px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 13px;
+            color: #adb5bd;
+            border-top: 1px solid #3a4a7a;
+            padding-top: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-card">
+            <span class="badge">7 ශ්‍රේණිය - ගණිතය</span>
+            <h1>පළමු පාඩම : සමමිතිය</h1>
+            <h3>ද්විපාර්ශ්වික සමමිතික රූප සහ සමමිතික අක්ෂ</h3>
+            <p style="margin:6px 0 0 0; color:#f0c808; font-weight:bold;">අමිල සම්පත් | INS SCHOOL MATALE</p>
+        </div>
+
+        <div id="attempt-info" class="attempt-banner"></div>
+
+        <div id="locked-area" class="locked-box" style="display:none;">
+            <h2 style="color:#ffccd5; margin-top:0;">⚠️ උත්සාහ කිරීමේ වාර ගණන අවසන්!</h2>
+            <p>ඔබට මෙම ප්‍රශ්න පත්‍රයට පිළිතුරු සැපයිය හැකි උපරිම වාර ගණන (<strong>2 වතාවක්</strong>) දැනටමත් සම්පූර්ණ කර ඇත.</p>
+            <div id="last-result-summary"></div>
+        </div>
+
+        <div id="quiz-section">
+            <p style="text-align:center; color:#ced4da; margin-top:0;">
+                ප්‍රශ්න 20 | එක් ප්‍රශ්නයකට ලකුණු 2 බැගින් මුළු ලකුණු 40 කි. (ඇගයීම: A, B, C)
+            </p>
+
+            <label for="student-name"><strong>ශිෂ්‍යයාගේ නම ඇතුළත් කරන්න:</strong></label>
+            <input type="text" id="student-name" class="student-input" placeholder="උදා: සඳුනි කාවින්ද්‍යා">
+
+            <form id="quiz-form"></form>
+            <button type="button" class="btn-primary" onclick="submitQuiz()">පිළිතුරු භාර දී ඇගයීම බලන්න</button>
+        </div>
+
+        <div id="result-area"></div>
+
+        <div class="footer">
+            අමිල සම්පත් | INS SCHOOL MATALE | WhatsApp: 071-8381690 ❤️
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = "maths_amila_g7_symmetry_attempts_v1";
+        const LAST_RESULT_KEY = "maths_amila_g7_symmetry_last_result_v1";
+        const MAX_ATTEMPTS = 2;
+
+        const questions = [
+            {
+                q: "1. රූපයක් එහි ඇඳි සරල රේඛාවක් ඔස්සේ නැවූ විට එහි දෙපස කොටස් එකිනෙක මත හරියටම සමපාත වේ නම් එම රූපය හඳුන්වන්නේ කුමන නමකින්ද?",
+                opts: ["අසමමිතික රූපයක්", "ද්විපාර්ශ්වික සමමිතික රූපයක්", "සර්වසම රූපයක්", "බහුඅස්‍රයක්"],
+                ans: 1
+            },
+            {
+                q: "2. පහත දැක්වෙන රූප අතුරින් ද්විපාර්ශ්වික සමමිතික රූපයක් නොවන්නේ කුමක්ද?",
+                diagram: `
+                    <svg width="310" height="85" viewBox="0 0 310 85">
+                        <!-- අ) සමචතුරස්‍රය -->
+                        <rect x="20" y="15" width="42" height="42" fill="#4361ee" stroke="#0b132b" stroke-width="2"/>
+                        <text x="41" y="75" font-size="12" text-anchor="middle" font-weight="bold">අ</text>
+                        <!-- ආ) සමද්විපාද ත්‍රිකෝණය -->
+                        <polygon points="115,12 92,57 138,57" fill="#2a9d8f" stroke="#0b132b" stroke-width="2"/>
+                        <text x="115" y="75" font-size="12" text-anchor="middle" font-weight="bold">ආ</text>
+                        <!-- ඇ) විෂමපාද ත්‍රිකෝණය -->
+                        <polygon points="172,15 162,57 220,57" fill="#e63946" stroke="#0b132b" stroke-width="2"/>
+                        <text x="190" y="75" font-size="12" text-anchor="middle" font-weight="bold">ඇ</text>
+                        <!-- ඈ) වෘත්තය -->
+                        <circle cx="265" cy="36" r="22" fill="#f0c808" stroke="#0b132b" stroke-width="2"/>
+                        <text x="265" y="75" font-size="12" text-anchor="middle" font-weight="bold">ඈ</text>
+                    </svg>
+                `,
+                opts: ["අ) සමචතුරස්‍රය", "ආ) සමද්විපාද ත්‍රිකෝණය", "ඇ) විෂමපාද ත්‍රිකෝණය", "ඈ) වෘත්තය"],
+                ans: 2
+            },
+            {
+                q: "3. පහත දැක්වෙන ඉංග්‍රීසි අකුරු අතුරින් ද්විපාර්ශ්වික සමමිතික අකුර තෝරන්න.",
+                opts: ["F", "G", "M", "R"],
+                ans: 2
+            },
+            {
+                q: "4. පහත දැක්වෙන ඉංග්‍රීසි අකුරු අතුරින් ද්විපාර්ශ්වික සමමිතික නොවන අකුර කුමක්ද?",
+                opts: ["A", "H", "S", "T"],
+                ans: 2
+            },
+            {
+                q: "5. පහත සඳහන් ස්වභාවික වස්තූන් අතුරින් ද්විපාර්ශ්වික සමමිතික බවක් පෙන්වන වස්තුව කුමක්ද?",
+                opts: ["වලාකුළක්", "සමනලයෙක්", "ගල් කැබැල්ලක්", "වංගු සහිත ගංගාවක්"],
+                ans: 1
+            },
+            {
+                q: "6. පහත රූපයේ කඩ ඉරකින් (Dashed line) ඇඳ ඇති රේඛාව සමමිතික අක්ෂයක් වන්නේ කුමන රූපයේද?",
+                diagram: `
+                    <svg width="310" height="90" viewBox="0 0 310 90">
+                        <!-- අ) සෘජුකෝණාස්‍රයේ විකර්ණය -->
+                        <rect x="15" y="20" width="55" height="35" fill="#e0fbfc" stroke="#0b132b" stroke-width="2"/>
+                        <line x1="12" y1="18" x2="73" y2="57" stroke="#e63946" stroke-width="2" stroke-dasharray="4,3"/>
+                        <text x="42" y="78" font-size="12" text-anchor="middle" font-weight="bold">අ</text>
+
+                        <!-- ආ) සමද්විපාද ත්‍රිකෝණයේ සිරස් අක්ෂය -->
+                        <polygon points="118,14 95,58 141,58" fill="#e0fbfc" stroke="#0b132b" stroke-width="2"/>
+                        <line x1="118" y1="8" x2="118" y2="64" stroke="#2a9d8f" stroke-width="2.5" stroke-dasharray="4,3"/>
+                        <text x="118" y="78" font-size="12" text-anchor="middle" font-weight="bold">ආ</text>
+
+                        <!-- ඇ) සමාන්තරාස්‍රයේ සිරස් රේඛාව -->
+                        <polygon points="175,20 220,20 208,55 163,55" fill="#e0fbfc" stroke="#0b132b" stroke-width="2"/>
+                        <line x1="191" y1="12" x2="191" y2="63" stroke="#e63946" stroke-width="2" stroke-dasharray="4,3"/>
+                        <text x="191" y="78" font-size="12" text-anchor="middle" font-weight="bold">ඇ</text>
+
+                        <!-- ඈ) ත්‍රිකෝණයේ ඇල රේඛාව -->
+                        <polygon points="268,14 245,58 291,58" fill="#e0fbfc" stroke="#0b132b" stroke-width="2"/>
+                        <line x1="242" y1="36" x2="294" y2="36" stroke="#e63946" stroke-width="2" stroke-dasharray="4,3"/>
+                        <text x="268" y="78" font-size="12" text-anchor="middle" font-weight="bold">ඈ</text>
+                    </svg>
+                `,
+                opts: ["අ රූපයේ", "ආ රූපයේ", "ඇ රූපයේ", "ඈ රූපයේ"],
+                ans: 1
+            },
+            {
+                q: "7. සෘජුකෝණාස්‍රයක සමමිතික අක්ෂ නිවැරදිව ඇඳ ඇති රූපය තෝරන්න.",
+                diagram: `
+                    <svg width="310" height="90" viewBox="0 0 310 90">
+                        <!-- අ) විකර්ණ දෙක -->
+                        <rect x="15" y="20" width="55" height="35" fill="#fff3b0" stroke="#0b132b" stroke-width="2"/>
+                        <line x1="12" y1="18" x2="73" y2="57" stroke="#e63946" stroke-width="2" stroke-dasharray="4,3"/>
+                        <line x1="73" y1="18" x2="12" y2="57" stroke="#e63946" stroke-width="2" stroke-dasharray="4,3"/>
+                        <text x="42" y="78" font-size="12" text-anchor="middle" font-weight="bold">අ</text>
+
+                        <!-- ආ) සිරස් හා තිරස් අක්ෂ 2 -->
+                        <rect x="92" y="20" width="55" height="35" fill="#fff3b0" stroke="#0b132b" stroke-width="2"/>
+                        <line x1="119.5" y1="12" x2="119.5" y2="63" stroke="#2a9d8f" stroke-width="2.5" stroke-dasharray="4,3"/>
+                        <line x1="85" y1="37.5" x2="154" y2="37.5" stroke="#2a9d8f" stroke-width="2.5" stroke-dasharray="4,3"/>
+                        <text x="119.5" y="78" font-size="12" text-anchor="middle" font-weight="bold">ආ</text>
+
+                        <!-- ඇ) අක්ෂ 4ක් -->
+                        <rect x="168" y="20" width="55" height="35" fill="#fff3b0" stroke="#0b132b" stroke-width="2"/>
+                        <line x1="195.5" y1="12" x2="195.5" y2="63" stroke="#e63946" stroke-width="1.5" stroke-dasharray="3,2"/>
+                        <line x1="162" y1="37.5" x2="229" y2="37.5" stroke="#e63946" stroke-width="1.5" stroke-dasharray="3,2"/>
+                        <line x1="165" y1="18" x2="226" y2="57" stroke="#e63946" stroke-width="1.5" stroke-dasharray="3,2"/>
+                        <line x1="226" y1="18" x2="165" y2="57" stroke="#e63946" stroke-width="1.5" stroke-dasharray="3,2"/>
+                        <text x="195.5" y="78" font-size="12" text-anchor="middle" font-weight="bold">ඇ</text>
+
+                        <!-- ඈ) එක් විකර්ණයක් -->
+                        <rect x="242" y="20" width="55" height="35" fill="#fff3b0" stroke="#0b132b" stroke-width="2"/>
+                        <line x1="239" y1="18" x2="300" y2="57" stroke="#e63946" stroke-width="2" stroke-dasharray="4,3"/>
+                        <text x="269.5" y="78" font-size="12" text-anchor="middle" font-weight="bold">ඈ</text>
+                    </svg>
+                `,
+                opts: ["අ රූපය", "ආ රූපය", "ඇ රූපය", "ඈ රූපය"],
+                ans: 1
+            },
+            {
+                q: "8. 'H' යන ඉංග්‍රීසි අකුරේ ඇඳිය හැකි සමමිතික අක්ෂ ගණන කීයද?",
+                diagram: `
+                    <svg width="100" height="80" viewBox="0 0 100 80">
+                        <text x="50" y="60" font-size="56" font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" fill="#1d3557">H</text>
+                    </svg>
+                `,
+                opts: ["1", "2", "3", "4"],
+                ans: 1
+            },
+            {
+                q: "9. 'A' යන ඉංග්‍රීසි අකුරට ඇඳිය හැකි සමමිතික අක්ෂ ගණන කීයද?",
+                opts: ["0", "1", "2", "3"],
+                ans: 1
+            },
+            {
+                q: "10. සමචතුරස්‍රයකට ඇඳිය හැකි මුළු සමමිතික අක්ෂ ගණන කීයද?",
+                diagram: `
+                    <svg width="95" height="85" viewBox="0 0 95 85">
+                        <rect x="20" y="15" width="55" height="55" fill="#caf0f8" stroke="#0b132b" stroke-width="2.5"/>
+                    </svg>
+                `,
+                opts: ["2", "3", "4", "8"],
+                ans: 2
+            },
+            {
+                q: "11. සමපාද ත්‍රිකෝණයකට ඇඳිය හැකි සමමිතික අක්ෂ ගණන කොපමණද?",
+                diagram: `
+                    <svg width="100" height="85" viewBox="0 0 100 85">
+                        <polygon points="50,12 18,68 82,68" fill="#d8f3dc" stroke="#0b132b" stroke-width="2.5"/>
+                    </svg>
+                `,
+                opts: ["1", "2", "3", "6"],
+                ans: 2
+            },
+            {
+                q: "12. සමද්විපාද ත්‍රිකෝණයකට ඇඳිය හැකි සමමිතික අක්ෂ ගණන කීයද?",
+                opts: ["0", "1", "2", "3"],
+                ans: 1
+            },
+            {
+                q: "13. සාමාන්‍ය සමාන්තරාස්‍රයක (Parallelogram) සමමිතික අක්ෂ ගණන කීයද?",
+                diagram: `
+                    <svg width="120" height="75" viewBox="0 0 120 75">
+                        <polygon points="35,15 105,15 85,60 15,60" fill="#ffe5ec" stroke="#0b132b" stroke-width="2.5"/>
+                    </svg>
+                `,
+                opts: ["0", "1", "2", "4"],
+                ans: 0
+            },
+            {
+                q: "14. රොම්බසයකට (Rhombus) ඇඳිය හැකි සමමිතික අක්ෂ ගණන කීයද?",
+                diagram: `
+                    <svg width="110" height="85" viewBox="0 0 110 85">
+                        <polygon points="55,10 95,42 55,75 15,42" fill="#e2ece9" stroke="#0b132b" stroke-width="2.5"/>
+                    </svg>
+                `,
+                opts: ["1", "2", "3", "4"],
+                ans: 1
+            },
+            {
+                q: "15. සරුංගලයක (Kite) හැඩය ඇති චතුරස්‍රයකට ඇඳිය හැකි සමමිතික අක්ෂ ගණන කීයද?",
+                diagram: `
+                    <svg width="100" height="95" viewBox="0 0 100 95">
+                        <polygon points="50,8 82,35 50,86 18,35" fill="#fde4cf" stroke="#0b132b" stroke-width="2.5"/>
+                    </svg>
+                `,
+                opts: ["0", "1", "2", "4"],
+                ans: 1
+            },
+            {
+                q: "16. සවිධි පංචාස්‍රයකට (Regular Pentagon) ඇඳිය හැකි සමමිතික අක්ෂ ගණන කීයද?",
+                diagram: `
+                    <svg width="100" height="90" viewBox="0 0 100 90">
+                        <polygon points="50,10 88,38 73,80 27,80 12,38" fill="#e0fbfc" stroke="#0b132b" stroke-width="2.5"/>
+                    </svg>
+                `,
+                opts: ["3", "4", "5", "10"],
+                ans: 2
+            },
+            {
+                q: "17. සවිධි ෂඩස්‍රයකට (Regular Hexagon) ඇඳිය හැකි සමමිතික අක්ෂ ගණන කීයද?",
+                opts: ["3", "4", "6", "12"],
+                ans: 2
+            },
+            {
+                q: "18. වෘත්තයකට ඇඳිය හැකි සමමිතික අක්ෂ ගණන කොපමණද?",
+                opts: ["1", "2", "4", "අසීමිත ගණනකි"],
+                ans: 3
+            },
+            {
+                q: "19. පහත දැක්වෙන '+' (ධන ලකුණ) හැඩති රූපයට ඇඳිය හැකි සමමිතික අක්ෂ ගණන කීයද?",
+                diagram: `
+                    <svg width="95" height="95" viewBox="0 0 95 95">
+                        <polygon points="36,12 59,12 59,36 83,36 83,59 59,59 59,83 36,83 36,59 12,59 12,36 36,36" fill="#f0c808" stroke="#0b132b" stroke-width="2.5"/>
+                    </svg>
+                `,
+                opts: ["2", "3", "4", "8"],
+                ans: 2
+            },
+            {
+                q: "20. 'X' යන ඉංග්‍රීසි අකුරට ඇඳිය හැකි සමමිතික අක්ෂ ගණන කීයද?",
+                opts: ["1", "2", "3", "4"],
+                ans: 1
+            }
+        ];
+
+        function getAttempts() {
+            return parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10);
+        }
+
+        function initPage() {
+            const attempts = getAttempts();
+            const remaining = MAX_ATTEMPTS - attempts;
+            const infoEl = document.getElementById("attempt-info");
+
+            if (attempts >= MAX_ATTEMPTS) {
+                infoEl.innerHTML = "ඔබේ උත්සාහ කිරීමේ වාර 2ම අවසන් වී ඇත (0 / 2 ඉතිරිව ඇත)";
+                document.getElementById("quiz-section").style.display = "none";
+                document.getElementById("locked-area").style.display = "block";
+                const lastRes = localStorage.getItem(LAST_RESULT_KEY);
+                if (lastRes) {
+                    document.getElementById("last-result-summary").innerHTML = lastRes;
+                }
+                return;
+            }
+
+            infoEl.innerHTML = `ඔබට මෙම ප්‍රශ්න පත්‍රය සඳහා ඉතිරිව ඇති උත්සාහ වාර ගණන: ${remaining} / ${MAX_ATTEMPTS}`;
+            renderQuestions();
+        }
+
+        function renderQuestions() {
+            const formEl = document.getElementById("quiz-form");
+            let html = "";
+            questions.forEach((item, idx) => {
+                html += `<div class="question-box"><div class="q-title">${item.q}</div>`;
+                if (item.diagram) {
+                    html += `<div class="diagram-box">${item.diagram}</div>`;
+                }
+                item.opts.forEach((opt, optIdx) => {
+                    const letter = ["අ", "ආ", "ඇ", "ඈ"][optIdx];
+                    html += `
+                        <label class="option-label">
+                            <input type="radio" name="q${idx}" value="${optIdx}"> ${letter}) ${opt}
+                        </label>
+                    `;
+                });
+                html += `</div>`;
+            });
+            formEl.innerHTML = html;
+        }
+
+        function submitQuiz() {
+            const currentAttempts = getAttempts();
+            if (currentAttempts >= MAX_ATTEMPTS) {
+                alert("ඔබට උත්සාහ කළ හැකි උපරිම වාර ගණන (2 වතාවක්) අවසන් වී ඇත.");
+                initPage();
+                return;
+            }
+
+            const studentName = document.getElementById("student-name").value.trim();
+            if (!studentName) {
+                alert("කරුණාකර පළමුව ශිෂ්‍යයාගේ නම ඇතුළත් කරන්න!");
+                document.getElementById("student-name").focus();
+                return;
+            }
+
+            let correctCount = 0;
+            questions.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+                if (selected && parseInt(selected.value, 10) === item.ans) {
+                    correctCount++;
+                }
+            });
+
+            const totalMarks = questions.length * 2;
+            const earnedMarks = correctCount * 2;
+            const percentage = Math.round((earnedMarks / totalMarks) * 100);
+
+            let gradeLetter = "C";
+            if (percentage >= 75) gradeLetter = "A";
+            else if (percentage >= 60) gradeLetter = "B";
+            else if (percentage >= 40) gradeLetter = "C";
+            else gradeLetter = "S (තවදුරටත් පුහුණු වන්න)";
+
+            const newAttempts = currentAttempts + 1;
+            localStorage.setItem(STORAGE_KEY, newAttempts.toString());
+
+            const waMessage = encodeURIComponent(
+                `ආයුබෝවන් ගුරුතුමා (අමිල සම්පත් - INS SCHOOL MATALE),\n` +
+                `7 ශ්‍රේණිය ගණිතය (පළමු පාඩම - සමමිතිය)\n` +
+                `ශිෂ්‍යයාගේ නම: ${studentName}\n` +
+                `උත්සාහ වාරය: ${newAttempts} / ${MAX_ATTEMPTS}\n` +
+                `නිවැරදි පිළිතුරු: ${correctCount} / ${questions.length}\n` +
+                `මුළු ලකුණු: ${earnedMarks} / ${totalMarks} (${percentage}%)\n` +
+                `ඇගයීම (සාමාර්ථය): ${gradeLetter}`
+            );
+
+            const resultHTML = `
+                <div class="result-box">
+                    <h2 style="color:#4caf50; margin-top:0;">ඔබේ ඇගයීම් ප්‍රතිඵලය</h2>
+                    <p><strong>ශිෂ්‍යයාගේ නම:</strong> ${studentName}</p>
+                    <p><strong>භාවිත කළ උත්සාහ වාරය:</strong> ${newAttempts} / ${MAX_ATTEMPTS}</p>
+                    <p><strong>නිවැරදි පිළිතුරු:</strong> ${correctCount} / ${questions.length}</p>
+                    <p><strong>මුළු ලකුණු:</strong> ${earnedMarks} / ${totalMarks} (${percentage}%)</p>
+                    <div class="grade-badge">සාමාර්ථය: ${gradeLetter}</div>
+                    <br>
+                    <a href="https://wa.me/94718381690?text=${waMessage}" target="_blank" class="whatsapp-btn">
+                        📤 ප්‍රතිඵලය WhatsApp හරහා ගුරුතුමාට යවන්න (071-8381690)
+                    </a>
+                </div>
+            `;
+
+            localStorage.setItem(LAST_RESULT_KEY, resultHTML);
+            document.getElementById("result-area").innerHTML = resultHTML;
+
+            if (newAttempts >= MAX_ATTEMPTS) {
+                document.getElementById("quiz-section").style.display = "none";
+                document.getElementById("attempt-info").innerHTML = "ඔබේ උත්සාහ කිරීමේ වාර 2ම අවසන් වී ඇත (0 / 2 ඉතිරිව ඇත)";
+            } else {
+                document.getElementById("attempt-info").innerHTML = `ඔබට ඉතිරිව ඇති උත්සාහ වාර ගණන: ${MAX_ATTEMPTS - newAttempts} / ${MAX_ATTEMPTS}`;
+            }
+
+            document.getElementById("result-area").scrollIntoView({ behavior: "smooth" });
+        }
+
+        initPage();
+    </script>
+</body>
+</html>
